@@ -524,9 +524,8 @@
     const activeRows = templateEval.evaluatedRows;
     const mu = engine.getServiceRateMu(appData.parameters);
 
-    const isLight = !document.body.classList.contains("dark-theme");
-    const textColor = isLight ? "#334155" : "#cbd5e1";
-    const gridColor = isLight ? "rgba(148, 163, 184, 0.25)" : "rgba(51, 65, 85, 0.55)";
+    const textColor = "#334155";
+    const gridColor = "rgba(148, 163, 184, 0.25)";
 
     let chartLabels = [];
     let seriesLambda = [];
@@ -2707,14 +2706,6 @@ window.MATH_LAB_DEFAULT_DATA = ${JSON.stringify(appData, null, 2)};
     if (todayDaySel) {
       todayDaySel.addEventListener("change", () => renderTodayCoverage());
     }
-
-    // Dark / Light mode toggle
-    document.getElementById("btn-theme-toggle").addEventListener("click", (e) => {
-      document.body.classList.toggle("dark-theme");
-      const isDark = document.body.classList.contains("dark-theme");
-      e.currentTarget.textContent = isDark ? "☀️ Silver Lab" : "🌙 Dark Cyber";
-      renderOverviewCharts();
-    });
 
     // Global sensitivity sliders
     const sliderSurge = document.getElementById("slider-surge");
