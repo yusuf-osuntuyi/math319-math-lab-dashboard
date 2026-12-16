@@ -60,8 +60,8 @@
         <button class="btn" id="btn-toggle-kiosk-mode" title="Hide modeling/admin controls for a dedicated front-desk tablet">
           🔒 Kiosk Mode
         </button>
-        <button class="btn" id="btn-theme-toggle" title="Switch Cyber EMU Green / Light Theme">
-          ☀️ Light Mode
+        <button class="btn" id="btn-theme-toggle" title="Switch Whiteish-Silver EMU / Dark Cyber Theme">
+          🌙 Dark Cyber
         </button>
         <button class="btn btn-emerald admin-only" id="btn-export-datajs" title="Download updated data.js file">
           💾 Save data.js
@@ -107,7 +107,7 @@
             <span class="badge badge-emerald">QR #1 &bull; Check-In</span>
           </div>
 
-          <div style="display:grid;grid-template-columns:215px 1fr;gap:1.1rem;align-items:start;">
+          <div class="qr-kiosk-split">
             <!-- Scannable QR Code #1 Poster Box (CHECK-IN) -->
             <div class="qr-poster-box" id="qr-poster-checkin" style="border-color:#059669;">
               <div style="font-size:0.72rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#047857;background:#d1fae5;padding:0.2rem 0.55rem;border-radius:99px;">
@@ -207,7 +207,7 @@
             </div>
           </div>
 
-          <div style="display:grid;grid-template-columns:215px 1fr;gap:1.1rem;align-items:start;">
+          <div class="qr-kiosk-split">
             <!-- Scannable QR Code #2 Poster Box (CHECK-OUT) -->
             <div class="qr-poster-box" id="qr-poster-checkout" style="border-color:#0284c7;">
               <div style="font-size:0.72rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#1d4ed8;background:#dbeafe;padding:0.2rem 0.55rem;border-radius:99px;">

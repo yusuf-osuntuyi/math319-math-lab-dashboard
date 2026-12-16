@@ -1,11 +1,38 @@
 /* ============================================================================
- * EMU MATH LAB & MATH 319 — CYBERPUNK EMU GREEN STYLESHEET (styles.css)
- * Eastern Michigan University Green + Whiteish-Silver Cyberpunk Theme
+ * EMU MATH LAB & MATH 319 — WHITEISH-SILVER & EMU GREEN CYBERPUNK THEME
+ * Crisp White-Silver Lab Default + Dark Cyber EMU Green Toggle
  * ============================================================================ */
 
 :root {
   --emu-green: #046a38;
-  --emu-green-deep: #031d12;
+  --emu-green-deep: #034d28;
+  --bg-body: #f2f6f4;
+  --bg-surface: rgba(255, 255, 255, 0.96);
+  --bg-card: #ffffff;
+  --bg-card-hover: #f7fbf9;
+  --bg-subtle: #e8f1ec;
+  --border-color: #bfd4c8;
+  --border-subtle: #dbe8e0;
+  --text-primary: #072215;
+  --text-secondary: #2d4a3b;
+  --text-muted: #526e5f;
+  --accent-primary: #0284c7;
+  --accent-primary-glow: rgba(2, 132, 199, 0.16);
+  --accent-indigo: #6366f1;
+  --accent-emerald: #046a38;
+  --accent-emerald-bg: rgba(4, 106, 56, 0.11);
+  --accent-amber: #d97706;
+  --accent-amber-bg: rgba(217, 119, 6, 0.12);
+  --accent-rose: #e11d48;
+  --accent-rose-bg: rgba(225, 29, 72, 0.1);
+  --accent-purple: #7c3aed;
+  --shadow-card: 0 8px 24px -6px rgba(4, 58, 32, 0.1), 0 0 0 1px rgba(4, 106, 56, 0.08);
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+}
+
+body.dark-theme {
   --bg-body: #031c11;
   --bg-surface: rgba(4, 34, 20, 0.92);
   --bg-card: rgba(7, 46, 28, 0.88);
@@ -27,29 +54,6 @@
   --accent-rose-bg: rgba(251, 113, 133, 0.16);
   --accent-purple: #c084fc;
   --shadow-card: 0 10px 28px -5px rgba(0, 0, 0, 0.55), 0 0 18px rgba(0, 245, 155, 0.08);
-  --radius-lg: 14px;
-  --radius-md: 10px;
-  --radius-sm: 6px;
-}
-
-body.light-theme {
-  --bg-body: #eef5f0;
-  --bg-surface: rgba(255, 255, 255, 0.95);
-  --bg-card: #ffffff;
-  --bg-card-hover: #f4faf6;
-  --bg-subtle: #f2f7f4;
-  --border-color: #cbd5e1;
-  --border-subtle: #e2e8f0;
-  --text-primary: #072215;
-  --text-secondary: #334e40;
-  --text-muted: #526e5f;
-  --accent-primary: #0284c7;
-  --accent-primary-glow: rgba(2, 132, 199, 0.16);
-  --accent-emerald: #046a38;
-  --accent-emerald-bg: rgba(4, 106, 56, 0.12);
-  --accent-amber-bg: rgba(245, 158, 11, 0.12);
-  --accent-rose-bg: rgba(244, 63, 94, 0.12);
-  --shadow-card: 0 4px 15px -2px rgba(4, 40, 22, 0.08), 0 2px 6px -1px rgba(4, 40, 22, 0.04);
 }
 
 html {
@@ -66,10 +70,10 @@ body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-body);
   background-image:
-    radial-gradient(circle at 15% 10%, rgba(0, 245, 155, 0.12) 0%, transparent 40%),
-    radial-gradient(circle at 85% 20%, rgba(0, 229, 255, 0.09) 0%, transparent 38%),
-    linear-gradient(rgba(0, 245, 155, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 245, 155, 0.035) 1px, transparent 1px);
+    radial-gradient(circle at 12% 8%, rgba(4, 106, 56, 0.09) 0%, transparent 42%),
+    radial-gradient(circle at 88% 15%, rgba(2, 132, 199, 0.07) 0%, transparent 38%),
+    linear-gradient(rgba(4, 106, 56, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(4, 106, 56, 0.04) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
   color: var(--text-primary);
   line-height: 1.5;
@@ -77,8 +81,12 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-body.light-theme {
-  background-image: none;
+body.dark-theme {
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(0, 245, 155, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(0, 229, 255, 0.09) 0%, transparent 38%),
+    linear-gradient(rgba(0, 245, 155, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 155, 0.035) 1px, transparent 1px);
 }
 
 /* Header & Top Navigation */
@@ -569,16 +577,22 @@ table.data-table tr:hover td {
 .tutor-chip {
   font-size: 0.72rem;
   font-weight: 600;
-  padding: 0.18rem 0.5rem;
+  padding: 0.22rem 0.55rem;
   border-radius: 6px;
   background: var(--bg-subtle);
   border: 1px solid var(--border-color);
+  color: var(--text-primary);
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
   cursor: pointer;
   user-select: none;
   transition: all 0.12s ease;
+}
+
+.tutor-chip:hover {
+  border-color: var(--accent-emerald);
+  background: var(--accent-emerald-bg);
 }
 
 .tutor-chip.ga {
@@ -1054,6 +1068,19 @@ dialog.bio-modal::backdrop {
   background: var(--bg-subtle);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
+}
+
+.qr-kiosk-split {
+  display: grid;
+  grid-template-columns: 195px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 1180px) {
+  .qr-kiosk-split {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Kiosk Mode (?kiosk=1 or Desk Lock toggle) */
