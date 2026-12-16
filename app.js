@@ -236,9 +236,9 @@
     const rowsHtml = rows.map(r => {
       const isUnstable = r.isUnstable;
       const exceedsTarget = r.exceedsTarget;
-      let statusBadge = `<span class="badge badge-emerald">✅ Fast (&lt; 3m)</span>`;
-      if (isUnstable) statusBadge = `<span class="badge badge-rose">⚠️ Busy / Saturated</span>`;
-      else if (exceedsTarget) statusBadge = `<span class="badge badge-amber">⚠️ Moderate (${r.wqMinutes}m)</span>`;
+      let statusBadge = `<span class="badge badge-emerald">Optimal (&lt; 3m)</span>`;
+      if (isUnstable) statusBadge = `<span class="badge badge-rose">High Demand (&rho; &ge; 1)</span>`;
+      else if (exceedsTarget) statusBadge = `<span class="badge badge-amber">Moderate (${r.wqMinutes}m)</span>`;
 
       return `
         <tr>
@@ -1839,13 +1839,13 @@ function renderEditorTab() {
       const hrObj = appData.meta.operatingHours.find(h => h.id === selectedCheckInHour) || { label: selectedCheckInHour };
       activeHrBadge.className = isCurrentQuiet ? "badge badge-emerald" : "badge badge-blue";
       activeHrBadge.textContent = isCurrentQuiet
-        ? `Active Check-In Hour: ${hrObj.label} (⚡ 2x Quiet Bonus: +100 XP!)`
-        : `Active Check-In Hour: ${hrObj.label} (Standard: +50 XP)`;
+        ? `Active Hour: ${hrObj.label} (Off-Peak 2x: +100 XP)`
+        : `Active Hour: ${hrObj.label} (Standard: +50 XP)`;
     }
     if (submitBtn) {
       submitBtn.innerHTML = isCurrentQuiet
-        ? `✅ Check In (+100 XP ⚡ 2x Quiet Bonus!)`
-        : `✅ Check In (+50 XP)`;
+        ? `Sign In Student (+100 XP Off-Peak)`
+        : `Sign In Student (+50 XP)`;
     }
 
     if (busynessGrid) {
@@ -1854,9 +1854,11 @@ function renderEditorTab() {
         const totalArr = (Number(slot.alg) || 0) + (Number(slot.trig) || 0) + (Number(slot.pre) || 0) + (Number(slot.calc) || 0) + (Number(slot.stats) || 0);
         const isQuiet = totalArr <= 10;
         const isModerate = totalArr > 10 && totalArr <= 18;
-        const statusDot = isQuiet ? "🟢 Quiet" : (isModerate ? "🟡 Busy" : "🔴 Rush");
+        const statusDot = isQuiet
+          ? `<span class="status-dot live"></span>Quiet`
+          : (isModerate ? `<span class="status-dot warn"></span>Moderate` : `<span class="status-dot busy"></span>Peak`);
         const xpTag = isQuiet
-          ? `<span style="color:var(--accent-emerald);font-weight:800;font-size:0.71rem;">⚡ 2x (+100 XP)</span>`
+          ? `<span style="color:var(--accent-emerald);font-weight:800;font-size:0.71rem;">2x (+100 XP)</span>`
           : `<span style="color:var(--text-secondary);font-size:0.69rem;">+50 XP</span>`;
 
         return `
@@ -2461,10 +2463,10 @@ window.MATH_LAB_DEFAULT_DATA = ${JSON.stringify(appData, null, 2)};
     if (!badge) return;
     if (connected) {
       badge.className = "badge badge-emerald";
-      badge.textContent = "🟢 Live Mobile Sync: Connected";
+      badge.innerHTML = `<span class="status-dot live"></span>Live Sync: Connected`;
     } else {
       badge.className = "badge badge-amber";
-      badge.textContent = "🟡 Mobile Sync: Reconnecting...";
+      badge.innerHTML = `<span class="status-dot warn"></span>Sync: Reconnecting`;
     }
   }
 
@@ -2688,7 +2690,9 @@ window.MATH_LAB_DEFAULT_DATA = ${JSON.stringify(appData, null, 2)};
     const applyKioskMode = (enabled) => {
       document.body.classList.toggle("kiosk-mode", enabled);
       if (btnKioskMode) {
-        btnKioskMode.textContent = enabled ? "🔓 Exit Kiosk" : "🔒 Kiosk Mode";
+        btnKioskMode.innerHTML = enabled
+          ? `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg> Exit Kiosk`
+          : `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Kiosk Mode`;
         btnKioskMode.classList.toggle("btn-emerald", enabled);
       }
     };

@@ -15,13 +15,14 @@
       padding: 0 1rem;
     }
     .mobile-header-card {
-      background: linear-gradient(135deg, rgba(4, 106, 56, 0.55), rgba(0, 229, 255, 0.14));
-      border: 1px solid rgba(0, 245, 155, 0.45);
+      background: linear-gradient(135deg, rgba(4, 106, 56, 0.08), rgba(3, 105, 161, 0.05));
+      border: 1px solid rgba(4, 106, 56, 0.25);
+      border-top: 4px solid var(--emu-green);
       border-radius: var(--radius-lg);
       padding: 1.15rem;
       margin-bottom: 1rem;
       text-align: center;
-      box-shadow: 0 0 22px rgba(0, 245, 155, 0.12);
+      box-shadow: var(--shadow-card);
     }
     .mobile-header-card h1 {
       font-size: 1.3rem;
@@ -93,14 +94,14 @@
   <main class="mobile-shell">
     <div class="mobile-header-card">
       <div style="display:flex;align-items:center;justify-content:center;gap:0.45rem;flex-wrap:wrap;">
-        <span class="brand-badge" id="m-mode-badge">MATH 319 &bull; GAMIFIED STUDENT PORTAL</span>
-        <span class="badge badge-emerald" id="m-live-sync-indicator" style="font-size:0.65rem;">🟢 Live Cloud Sync Active</span>
+        <span class="brand-badge" id="m-mode-badge">EMU MATH LAB &bull; STUDENT PORTAL</span>
+        <span class="badge badge-emerald" id="m-live-sync-indicator" style="font-size:0.65rem;"><span class="status-dot live"></span>Live Sync: Connected</span>
       </div>
-      <h1 id="m-page-title">University Math Lab</h1>
-      <p id="m-page-subtitle">Enter only your name — syncs live to the Math Lab Dashboard!</p>
+      <h1 id="m-page-title">Eastern Michigan University Math Lab</h1>
+      <p id="m-page-subtitle">Enter your name to sign in — updates the front-desk dashboard in real time.</p>
       <div style="margin-top:0.65rem;">
         <a href="index.html" class="btn" style="text-decoration:none;font-size:0.74rem;padding:0.28rem 0.65rem;">
-          &larr; Back to Full Analytics Dashboard
+          &larr; Open Lab Desk Dashboard
         </a>
       </div>
     </div>
@@ -108,13 +109,13 @@
     <!-- LIVE CHECKED-IN CONFIRMATION BANNER ON MOBILE -->
     <div id="m-checked-in-banner" class="checked-in-success-banner" role="status" aria-live="polite"></div>
 
-    <!-- IDEA #1: 2x DOUBLE XP QUIET-HOUR FORECAST BAR -->
-    <div class="card" style="padding:0.95rem 1.05rem;margin-bottom:1rem;border-color:rgba(16,185,129,0.45);">
+    <!-- LIVE BUSYNESS & OFF-PEAK BONUS -->
+    <div class="card" style="padding:0.95rem 1.05rem;margin-bottom:1rem;border-color:rgba(4, 106, 56, 0.3);">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.5rem;">
         <div style="font-size:0.8rem;font-weight:800;color:var(--text-primary);">
-          ⚡ Live Lab Busyness &amp; 2x Quiet-Hour Bonus
+          Lab Demand Forecast &amp; Off-Peak 2x Bonus
         </div>
-        <span class="badge badge-emerald" id="m-active-hr-badge" style="font-size:0.66rem;">9:00 AM (+100 XP 2x!)</span>
+        <span class="badge badge-emerald" id="m-active-hr-badge" style="font-size:0.66rem;">9:00 AM (+100 XP Off-Peak)</span>
       </div>
       <div class="busyness-bar-grid" id="m-busyness-grid" style="grid-template-columns:repeat(4,1fr);"></div>
     </div>
@@ -122,10 +123,10 @@
     <!-- Mode Switcher (Auto-selected based on QR #1 ?mode=in or QR #2 ?mode=out) -->
     <div class="mode-switch-bar" role="tablist">
       <button type="button" class="mode-btn active-in" id="btn-mode-in">
-        ✅ QR #1: Check In
+        Sign In (Entrance)
       </button>
       <button type="button" class="mode-btn" id="btn-mode-out">
-        👋 QR #2: Check Out (<span id="m-active-count-pill">3</span> in Lab)
+        Sign Out (<span id="m-active-count-pill">3</span> in Lab)
       </button>
     </div>
 

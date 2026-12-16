@@ -43,25 +43,31 @@
 
       <nav class="nav-tabs" aria-label="Quick Section Jump">
         <a href="#section-kiosk" class="nav-tab active" style="text-decoration:none;">
-          <span>📱</span> Check-In &amp; QR
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm4 0h3v7h-7v-3"/></svg>
+          Check-In &amp; QR
         </a>
         <a href="#section-today" class="nav-tab" style="text-decoration:none;">
-          <span>👥</span> Today's Tutors
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Today's Coverage
         </a>
         <a href="#section-leaderboard" class="nav-tab" style="text-decoration:none;">
-          <span>🏆</span> Leaderboard &amp; Log
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8m-4-4v4m-5-9a5 5 0 0 0 10 0V4H7v8Z"/><path d="M7 6H4v3a3 3 0 0 0 3 3m10-6h3v3a3 3 0 0 1-3 3"/></svg>
+          Directory &amp; Logs
         </a>
         <button type="button" class="nav-tab admin-only" id="btn-toggle-admin-drawer">
-          <span>⚙️</span> Modeling &amp; Admin
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.74 0-1.25.4-1.51 1Z"/></svg>
+          Analytics &amp; Admin
         </button>
       </nav>
 
       <div class="header-actions">
-        <button class="btn" id="btn-toggle-kiosk-mode" title="Hide modeling/admin controls for a dedicated front-desk tablet">
-          🔒 Kiosk Mode
+        <button class="btn" id="btn-toggle-kiosk-mode" title="Hide analytics/admin controls for a dedicated front-desk tablet">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Kiosk Mode
         </button>
-        <button class="btn btn-emerald admin-only" id="btn-export-datajs" title="Download updated data.js file">
-          💾 Save data.js
+        <button class="btn btn-emerald admin-only" id="btn-export-datajs" title="Download updated data.js configuration">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Export Config
         </button>
       </div>
     </div>
@@ -78,48 +84,48 @@
       <!-- Top Summary KPI Bar for Live Lab Operations -->
       <div class="kpi-grid" id="qr-kpi-grid"></div>
 
-      <!-- IDEA #1: 2x DOUBLE XP QUIET-HOUR BONUS & BUSYNESS FORECAST BAR -->
-      <div class="card" style="border-color:rgba(0, 245, 155, 0.45);">
+      <!-- LIVE BUSYNESS FORECAST & OFF-PEAK INCENTIVE BAR -->
+      <div class="card" style="border-color:rgba(4, 106, 56, 0.32);">
         <div class="card-header" style="margin-bottom:0.65rem;">
           <div class="card-title-group">
-            <h2>⚡ Live Math Lab Busyness Forecast &amp; 2x Double XP Quiet-Hour Bonus</h2>
-            <p>Green quiet hours earn <strong>+100 XP (2x Bonus!)</strong> and the <em>⚡ 2x Quiet-Hour Strategist</em> badge. Click any hour below to set the active check-in hour:</p>
+            <h2>Live Lab Demand Forecast &amp; Off-Peak Incentive Hours</h2>
+            <p>Off-peak quiet hours award <strong>+100 XP (2x Bonus)</strong> to encourage balanced lab utilization. Select any hour below to set the active check-in block.</p>
           </div>
           <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
-            <span class="badge badge-emerald" id="qr-cloud-sync-status-badge" title="Live Phone <-> Dashboard Cloud Relay Active">🟢 Live Mobile Sync: Connected</span>
-            <span class="badge badge-emerald" id="qr-active-hour-bonus-badge">Active Check-In Hour: 10:00 AM (+50 XP)</span>
+            <span class="badge badge-emerald" id="qr-cloud-sync-status-badge" title="Live Phone <-> Dashboard Cloud Relay Active"><span class="status-dot live"></span>Live Sync: Connected</span>
+            <span class="badge badge-emerald" id="qr-active-hour-bonus-badge">Active Hour: 10:00 AM (+50 XP)</span>
           </div>
         </div>
         <div class="busyness-bar-grid" id="qr-busyness-bar-grid"></div>
       </div>
 
       <div class="grid-2">
-        <!-- Left Card: QR Code #1 (CHECK-IN) & 5-Second Student Check-In Form -->
+        <!-- Left Card: Student Sign-In & Entrance QR -->
         <div class="card">
           <div class="card-header">
             <div class="card-title-group">
-              <h2>1. QR Code #1 (Entrance): Student Check-In</h2>
-              <p>Post at the Math Lab entrance so arriving students scan to log arrival time (&lambda;<sub>d,t,s</sub>), course section, and lecturer</p>
+              <h2>Student Sign-In &amp; Entrance QR</h2>
+              <p>Post at the Math Lab entrance so arriving students scan to log arrival time (&lambda;<sub>d,t,s</sub>), course section, and instructor</p>
             </div>
-            <span class="badge badge-emerald">QR #1 &bull; Check-In</span>
+            <span class="badge badge-emerald">Entrance QR</span>
           </div>
 
           <div class="qr-kiosk-split">
             <!-- Scannable QR Code #1 Poster Box (CHECK-IN) -->
-            <div class="qr-poster-box" id="qr-poster-checkin" style="border-color:#059669;">
-              <div style="font-size:0.72rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#047857;background:#d1fae5;padding:0.2rem 0.55rem;border-radius:99px;">
-                ✅ QR #1: CHECK IN
+            <div class="qr-poster-box" id="qr-poster-checkin" style="border-color:#046a38;">
+              <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#046a38;background:#d1fae5;padding:0.2rem 0.6rem;border-radius:99px;">
+                ENTRANCE SIGN-IN
               </div>
               <div id="qr-code-checkin-container" style="min-height:170px;display:flex;align-items:center;justify-content:center;"></div>
               <div style="font-size:0.72rem;font-weight:600;color:#334155;line-height:1.3;">
-                <strong>Arriving?</strong> Scan at the door to Check In
+                <strong>Arriving?</strong> Scan at the door to sign in
               </div>
               <div style="display:flex;flex-direction:column;gap:0.35rem;width:100%;">
                 <a id="btn-open-checkin-page" href="checkin.html?mode=in" target="_blank" rel="noopener" class="btn btn-emerald" style="justify-content:center;font-size:0.73rem;padding:0.35rem 0.5rem;text-decoration:none;">
-                  ↗️ Open Check-In Page
+                  Open Sign-In Portal
                 </a>
                 <button type="button" class="btn" id="btn-print-qr-checkin" style="justify-content:center;font-size:0.72rem;padding:0.3rem 0.5rem;color:#0f172a;border-color:#cbd5e1;background:#f8fafc;">
-                  🖨️ Print Check-In Poster
+                  Print Entrance Poster
                 </button>
               </div>
             </div>
@@ -127,7 +133,7 @@
             <!-- Semantic Name-Only Check-In Form -->
             <form id="qr-checkin-form" action="#section-kiosk" method="POST" novalidate>
               <fieldset class="kiosk-fieldset">
-                <legend>1-Step Student Check-In (Name Only!)</legend>
+                <legend>Express Student Sign-In</legend>
 
                 <div class="kiosk-form-group" style="margin-block-end:0.65rem;">
                   <label for="checkin-student-name">Student Name *</label>
@@ -137,7 +143,7 @@
                     name="student_name"
                     list="student-profile-datalist"
                     class="kiosk-input"
-                    placeholder="Type student name (e.g. Jordan Miles)..."
+                    placeholder="Enter full name (e.g. Jordan Miles)..."
                     required
                     autocomplete="name"
                     enterkeyhint="done"
@@ -145,14 +151,14 @@
                   />
                   <datalist id="student-profile-datalist"></datalist>
                   <div id="checkin-name-error" class="error-msg" aria-live="polite">
-                    <span aria-hidden="true">❌</span> Please enter your student name.
+                    Please enter a student name.
                   </div>
                 </div>
 
                 <!-- 1-Tap Quick-Select Student Profile Pills -->
                 <div style="margin-bottom:0.75rem;">
                   <div style="font-size:0.72rem;font-weight:700;color:var(--text-secondary);margin-bottom:0.3rem;">
-                    ⚡ Tap a Student Profile to Auto-Fill (or type any name above):
+                    Quick-Select Student Profile:
                   </div>
                   <div id="checkin-profile-quick-chips" style="display:flex;flex-wrap:wrap;gap:0.35rem;"></div>
                 </div>
@@ -163,16 +169,13 @@
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.75rem;">
                   <label for="checkin-autosync-toggle" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.76rem;color:var(--text-secondary);cursor:pointer;">
                     <input type="checkbox" id="checkin-autosync-toggle" name="auto_sync" checked style="accent-color:var(--accent-emerald);width:16px;height:16px;" />
-                    <span>Auto-sync check-in to Lab Arrivals (&lambda;<sub>d,t,s</sub>) via Student Profile</span>
+                    <span>Sync check-in to Lab Arrivals (&lambda;<sub>d,t,s</sub>)</span>
                   </label>
                 </div>
 
                 <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                  <button type="submit" id="btn-submit-checkin" class="btn btn-emerald" style="flex:1;justify-content:center;min-height:48px;font-size:0.92rem;">
-                    ✅ Check In (+50 XP)
-                  </button>
-                  <button type="button" id="btn-sim-trig-wave" class="btn btn-amber admin-only" title="Simulate 5 Trigonometry students checking in at 10:00 AM" style="min-height:48px;font-size:0.78rem;">
-                    ⚡ Demo +5 Trig Rush
+                  <button type="submit" id="btn-submit-checkin" class="btn btn-emerald" style="flex:1;justify-content:center;min-height:48px;font-size:0.92rem;font-weight:700;">
+                    Sign In Student (+50 XP)
                   </button>
                 </div>
               </fieldset>
@@ -181,48 +184,48 @@
 
           <!-- Custom QR #1 (Check-In) Target URL Bar -->
           <div class="admin-only" style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;gap:0.6rem;flex-wrap:wrap;">
-            <label for="qr-checkin-url-input" style="font-size:0.75rem;font-weight:600;color:var(--text-secondary);">Check-In QR Link:</label>
+            <label for="qr-checkin-url-input" style="font-size:0.75rem;font-weight:600;color:var(--text-secondary);">Sign-In URL:</label>
             <div style="display:flex;gap:0.4rem;flex:1;min-width:220px;">
               <input type="url" id="qr-checkin-url-input" name="qr_checkin_url" class="text-input" style="width:100%;font-size:0.75rem;" autocorrect="off" autocapitalize="off" spellcheck="false" />
-              <button type="button" id="btn-update-qr-checkin-url" class="btn" style="font-size:0.74rem;white-space:nowrap;">Update QR #1</button>
+              <button type="button" id="btn-update-qr-checkin-url" class="btn" style="font-size:0.74rem;white-space:nowrap;">Update QR</button>
             </div>
           </div>
         </div>
 
-        <!-- Right Card: QR Code #2 (CHECK-OUT) & Active Students 1-Tap Check-Out -->
+        <!-- Right Card: Active Lab Queue & Exit QR -->
         <div class="card">
           <div class="card-header">
             <div class="card-title-group">
-              <h2>2. QR Code #2 (Exit): Student Check-Out</h2>
-              <p>Post at the exit door or tables so leaving students scan to log their departure and session length (1/&mu;)</p>
+              <h2>Active Lab Queue &amp; Exit QR</h2>
+              <p>Post at exit tables so departing students record session duration (1/&mu;)</p>
             </div>
             <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
-              <span class="badge badge-blue">QR #2 &bull; Check-Out</span>
+              <span class="badge badge-blue">Exit QR</span>
               <button type="button" class="btn btn-primary admin-only" id="btn-apply-measured-mu" title="Set model session length slider (1/mu) to the measured average from completed check-outs">
-                🔄 Sync Measured 1/&mu;
+                Sync Measured 1/&mu;
               </button>
             </div>
           </div>
 
           <div class="qr-kiosk-split">
             <!-- Scannable QR Code #2 Poster Box (CHECK-OUT) -->
-            <div class="qr-poster-box" id="qr-poster-checkout" style="border-color:#0284c7;">
-              <div style="font-size:0.72rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#1d4ed8;background:#dbeafe;padding:0.2rem 0.55rem;border-radius:99px;">
-                👋 QR #2: CHECK OUT
+            <div class="qr-poster-box" id="qr-poster-checkout" style="border-color:#0369a1;">
+              <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#0369a1;background:#dbeafe;padding:0.2rem 0.6rem;border-radius:99px;">
+                EXIT SIGN-OUT
               </div>
               <div id="qr-code-checkout-container" style="min-height:170px;display:flex;align-items:center;justify-content:center;"></div>
               <div style="font-size:0.72rem;font-weight:600;color:#334155;line-height:1.3;">
-                <strong>Leaving?</strong> Scan at the exit to Check Out
+                <strong>Leaving?</strong> Scan at the exit to sign out
               </div>
               <div style="display:flex;flex-direction:column;gap:0.35rem;width:100%;">
                 <a id="btn-open-checkout-page" href="checkin.html?mode=out" target="_blank" rel="noopener" class="btn btn-primary" style="justify-content:center;font-size:0.73rem;padding:0.35rem 0.5rem;text-decoration:none;">
-                  ↗️ Open Check-Out Page
+                  Open Sign-Out Portal
                 </a>
                 <button type="button" class="btn" id="btn-print-qr-checkout" style="justify-content:center;font-size:0.72rem;padding:0.3rem 0.5rem;color:#0f172a;border-color:#cbd5e1;background:#f8fafc;">
-                  🖨️ Print Check-Out Poster
+                  Print Exit Poster
                 </button>
-                <button type="button" class="btn" id="btn-print-both-posters" style="justify-content:center;font-size:0.72rem;padding:0.3rem 0.5rem;color:#1d4ed8;border-color:#93c5fd;background:#eff6ff;font-weight:700;">
-                  🖨️ Print Both Posters
+                <button type="button" class="btn" id="btn-print-both-posters" style="justify-content:center;font-size:0.72rem;padding:0.3rem 0.5rem;color:#0369a1;border-color:#93c5fd;background:#eff6ff;font-weight:700;">
+                  Print Both Posters
                 </button>
               </div>
             </div>
@@ -233,10 +236,10 @@
 
           <!-- Custom QR #2 (Check-Out) Target URL Bar -->
           <div class="admin-only" style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;gap:0.6rem;flex-wrap:wrap;">
-            <label for="qr-checkout-url-input" style="font-size:0.75rem;font-weight:600;color:var(--text-secondary);">Check-Out QR Link:</label>
+            <label for="qr-checkout-url-input" style="font-size:0.75rem;font-weight:600;color:var(--text-secondary);">Sign-Out URL:</label>
             <div style="display:flex;gap:0.4rem;flex:1;min-width:220px;">
               <input type="url" id="qr-checkout-url-input" name="qr_checkout_url" class="text-input" style="width:100%;font-size:0.75rem;" autocorrect="off" autocapitalize="off" spellcheck="false" />
-              <button type="button" id="btn-update-qr-checkout-url" class="btn" style="font-size:0.74rem;white-space:nowrap;">Update QR #2</button>
+              <button type="button" id="btn-update-qr-checkout-url" class="btn" style="font-size:0.74rem;white-space:nowrap;">Update QR</button>
             </div>
           </div>
         </div>
@@ -249,7 +252,7 @@
          ================================================================== -->
     <section id="section-today" class="section-block">
       <div class="section-heading-bar">
-        <h2>👥 Today's EMU Math Lab Tutor Coverage &amp; Wait-Time Forecast</h2>
+        <h2>Today's Tutor Coverage &amp; Wait-Time Forecast</h2>
         <div style="display:flex;align-items:center;gap:0.5rem;">
           <label for="select-today-day" style="font-size:0.8rem;color:var(--text-secondary);font-weight:600;">Lab Day:</label>
           <select id="select-today-day" class="text-input" style="padding:0.3rem 0.65rem;">
@@ -270,15 +273,15 @@
          SECTION 3: STUDENT PROFILES, LEADERBOARD & COMPLETED LOG
          ================================================================== -->
     <section id="section-leaderboard" class="section-block">
-      <!-- Card 3: Gamified Student Profiles & Leaderboard Studio -->
+      <!-- Card 3: Student Directory & Engagement Leaderboard -->
       <div class="card">
         <div class="card-header">
           <div class="card-title-group">
-            <h2>3. 🏆 Gamified Student Profiles &amp; Study Streaks (Zero-Form Check-In Directory)</h2>
-            <p>Each student's profile stores their Course Section, Subject, and Lecturer once—so when they scan QR #1 or QR #2, they <strong>only enter their Name</strong> and earn XP, Levels &amp; Streak Badges!</p>
+            <h2>Student Directory &amp; Engagement Leaderboard</h2>
+            <p>Each profile stores course section and instructor so returning students only enter their name to sign in.</p>
           </div>
           <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
-            <span class="badge badge-amber">+50 XP Check-In &bull; +100 XP Check-Out</span>
+            <span class="badge badge-amber">+50 XP Sign-In &bull; +100 XP Sign-Out</span>
             <button type="button" class="btn btn-primary" id="btn-add-student-profile">
               + Add Student Profile
             </button>
@@ -291,15 +294,15 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title-group">
-            <h2>4. Completed Check-In / Check-Out Log &amp; Lecturer Attribution</h2>
-            <p>Full timestamped audit trail showing which courses, professors, and subjects drive Math Lab traffic and how long each session lasted</p>
+            <h2>Session History &amp; Course Attribution Log</h2>
+            <p>Timestamped attendance record showing course sections, instructors, subjects, and verified session durations</p>
           </div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
             <button type="button" class="btn btn-emerald" id="btn-export-qr-excel">
-              📊 Export Check-In Log (.xlsx)
+              Export Attendance (.xlsx)
             </button>
             <button type="button" class="btn admin-only" id="btn-clear-completed-log">
-              🗑️ Clear Completed History
+              Clear Completed History
             </button>
           </div>
         </div>
