@@ -1,52 +1,59 @@
 /* ============================================================================
- * MATH 319: MATHEMATICAL MODELING — DASHBOARD STYLESHEET (styles.css)
- * Modern, high-contrast academic analytics theme with light/dark support
+ * EMU MATH LAB & MATH 319 — CYBERPUNK EMU GREEN STYLESHEET (styles.css)
+ * Eastern Michigan University Green + Whiteish-Silver Cyberpunk Theme
  * ============================================================================ */
 
 :root {
-  --bg-body: #0b1120;
-  --bg-surface: #111827;
-  --bg-card: #1e293b;
-  --bg-card-hover: #263449;
-  --bg-subtle: #0f172a;
-  --border-color: #334155;
-  --border-subtle: #1e293b;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --accent-primary: #3b82f6;
-  --accent-primary-glow: rgba(59, 130, 246, 0.2);
-  --accent-indigo: #6366f1;
-  --accent-emerald: #10b981;
-  --accent-emerald-bg: rgba(16, 185, 129, 0.14);
-  --accent-amber: #f59e0b;
-  --accent-amber-bg: rgba(245, 158, 11, 0.15);
-  --accent-rose: #f43f5e;
-  --accent-rose-bg: rgba(244, 63, 94, 0.15);
-  --accent-purple: #8b5cf6;
-  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.25);
+  --emu-green: #046a38;
+  --emu-green-deep: #031d12;
+  --bg-body: #031c11;
+  --bg-surface: rgba(4, 34, 20, 0.92);
+  --bg-card: rgba(7, 46, 28, 0.88);
+  --bg-card-hover: rgba(11, 61, 37, 0.94);
+  --bg-subtle: rgba(3, 24, 14, 0.86);
+  --border-color: rgba(148, 226, 188, 0.28);
+  --border-subtle: rgba(0, 245, 155, 0.14);
+  --text-primary: #f3f7f4;
+  --text-secondary: #d1ddd6;
+  --text-muted: #9eb5a8;
+  --accent-primary: #00e5ff;
+  --accent-primary-glow: rgba(0, 229, 255, 0.25);
+  --accent-indigo: #a78bfa;
+  --accent-emerald: #00f59b;
+  --accent-emerald-bg: rgba(0, 245, 155, 0.14);
+  --accent-amber: #fbbf24;
+  --accent-amber-bg: rgba(251, 191, 36, 0.15);
+  --accent-rose: #fb7185;
+  --accent-rose-bg: rgba(251, 113, 133, 0.16);
+  --accent-purple: #c084fc;
+  --shadow-card: 0 10px 28px -5px rgba(0, 0, 0, 0.55), 0 0 18px rgba(0, 245, 155, 0.08);
   --radius-lg: 14px;
   --radius-md: 10px;
   --radius-sm: 6px;
 }
 
 body.light-theme {
-  --bg-body: #f1f5f9;
-  --bg-surface: #ffffff;
+  --bg-body: #eef5f0;
+  --bg-surface: rgba(255, 255, 255, 0.95);
   --bg-card: #ffffff;
-  --bg-card-hover: #f8fafc;
-  --bg-subtle: #f8fafc;
-  --border-color: #e2e8f0;
-  --border-subtle: #f1f5f9;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --accent-primary: #2563eb;
-  --accent-primary-glow: rgba(37, 99, 235, 0.12);
-  --accent-emerald-bg: rgba(16, 185, 129, 0.12);
+  --bg-card-hover: #f4faf6;
+  --bg-subtle: #f2f7f4;
+  --border-color: #cbd5e1;
+  --border-subtle: #e2e8f0;
+  --text-primary: #072215;
+  --text-secondary: #334e40;
+  --text-muted: #526e5f;
+  --accent-primary: #0284c7;
+  --accent-primary-glow: rgba(2, 132, 199, 0.16);
+  --accent-emerald: #046a38;
+  --accent-emerald-bg: rgba(4, 106, 56, 0.12);
   --accent-amber-bg: rgba(245, 158, 11, 0.12);
   --accent-rose-bg: rgba(244, 63, 94, 0.12);
-  --shadow-card: 0 4px 15px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 4px 15px -2px rgba(4, 40, 22, 0.08), 0 2px 6px -1px rgba(4, 40, 22, 0.04);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 * {
@@ -58,10 +65,20 @@ body.light-theme {
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-body);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(0, 245, 155, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(0, 229, 255, 0.09) 0%, transparent 38%),
+    linear-gradient(rgba(0, 245, 155, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 155, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
   color: var(--text-primary);
   line-height: 1.5;
   min-height: 100vh;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body.light-theme {
+  background-image: none;
 }
 
 /* Header & Top Navigation */
@@ -929,6 +946,121 @@ dialog.bio-modal::backdrop {
   color: var(--accent-primary);
   text-decoration-color: var(--accent-primary);
 }
+
+/* ==========================================================================
+   CYBERPUNK EMU BRANDING, SINGLE-PAGE SECTIONS & ADMIN DRAWER
+   ========================================================================== */
+.brand-badge {
+  background: linear-gradient(135deg, #046a38, #00c47a);
+  color: #f8fafc;
+  border: 1px solid rgba(0, 245, 155, 0.55);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 16px rgba(0, 245, 155, 0.28);
+}
+
+.card {
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(8px);
+}
+
+.card:hover {
+  border-color: rgba(0, 245, 155, 0.42);
+}
+
+.btn-emerald {
+  background: linear-gradient(135deg, #046a38, #059669);
+  border-color: rgba(0, 245, 155, 0.5);
+  color: #f8fafc;
+}
+
+.btn-emerald:hover {
+  box-shadow: 0 0 14px rgba(0, 245, 155, 0.35);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  border-color: rgba(0, 229, 255, 0.45);
+  color: #f8fafc;
+}
+
+.section-block {
+  margin-bottom: 1.5rem;
+}
+
+.section-heading-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.4rem 0 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(0, 245, 155, 0.28);
+}
+
+.section-heading-bar h2 {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-modeling-drawer {
+  margin-top: 1.75rem;
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.admin-modeling-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  background: linear-gradient(90deg, rgba(4, 106, 56, 0.35), rgba(0, 229, 255, 0.12));
+  border-bottom: 1px solid transparent;
+  font-weight: 700;
+  color: var(--text-primary);
+  user-select: none;
+}
+
+.admin-modeling-drawer[open] .admin-modeling-summary {
+  border-bottom-color: var(--border-color);
+}
+
+.admin-modeling-summary::-webkit-details-marker {
+  display: none;
+}
+
+.admin-modeling-body {
+  padding: 1.25rem;
+}
+
+.admin-subnav {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding: 0.35rem;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+/* Kiosk Mode (?kiosk=1 or Desk Lock toggle) */
+body.kiosk-mode .admin-only {
+  display: none !important;
+}
+
 
 
 

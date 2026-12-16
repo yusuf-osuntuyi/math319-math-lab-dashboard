@@ -197,11 +197,76 @@
   function renderAll(reoptimize = true) {
     recomputeModels(reoptimize);
     renderHeaderMeta();
+    renderTodayCoverage();
     renderOverviewTab();
     renderScheduleTab();
     renderModelsTab();
     renderEditorTab();
     renderQrTab();
+  }
+
+  function formatHourLabel24(hr24) {
+    if (hr24 === 12) return "12:00 PM";
+    if (hr24 > 12) return `${hr24 - 12}:00 PM`;
+    return `${hr24}:00 AM`;
+  }
+
+  function renderTodayCoverage() {
+    const wrap = document.getElementById("today-coverage-table-wrap");
+    const daySel = document.getElementById("select-today-day");
+    if (!wrap || !templateEval || !templateEval.evaluatedRows) return;
+
+    if (daySel && !daySel.dataset.initialized) {
+      const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const todayName = dayNames[new Date().getDay()];
+      if (["Monday", "Tuesday", "Wednesday", "Thursday"].includes(todayName)) {
+        daySel.value = todayName;
+      }
+      daySel.dataset.initialized = "1";
+    }
+
+    const selectedDay = (daySel && daySel.value) || "Monday";
+    const rows = templateEval.evaluatedRows.filter(r => r.day === selectedDay);
+
+    if (rows.length === 0) {
+      wrap.innerHTML = `<div style="padding:1rem;color:var(--text-secondary);">No lab hours scheduled for ${selectedDay}.</div>`;
+      return;
+    }
+
+    const rowsHtml = rows.map(r => {
+      const isUnstable = r.isUnstable;
+      const exceedsTarget = r.exceedsTarget;
+      let statusBadge = `<span class="badge badge-emerald">✅ Fast (&lt; 3m)</span>`;
+      if (isUnstable) statusBadge = `<span class="badge badge-rose">⚠️ Busy / Saturated</span>`;
+      else if (exceedsTarget) statusBadge = `<span class="badge badge-amber">⚠️ Moderate (${r.wqMinutes}m)</span>`;
+
+      return `
+        <tr>
+          <td><strong>${formatHourLabel24(r.hour)} – ${formatHourLabel24(r.hour + 1)}</strong></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-weight:800;color:var(--accent-emerald);font-size:0.95rem;">${r.scheduledTutors} Tutors</td>
+          <td style="font-family:'JetBrains Mono',monospace;">${r.avgArrivals} students / ${r.handRaiseLambda} reqs</td>
+          <td style="font-family:'JetBrains Mono',monospace;">${(r.utilizationRho * 100).toFixed(0)}%</td>
+          <td style="font-family:'JetBrains Mono',monospace;font-weight:700;color:${r.wqMinutes <= 3 ? 'var(--accent-emerald)' : 'var(--accent-rose)'};">${r.wqMinutes} min</td>
+          <td>${statusBadge}</td>
+        </tr>
+      `;
+    }).join("");
+
+    wrap.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>Lab Hour (${selectedDay})</th>
+            <th>Tutors On Duty</th>
+            <th>Expected Traffic</th>
+            <th>Utilization (&rho;)</th>
+            <th>Est. Wait (W<sub>q</sub>)</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    `;
   }
 
   function renderHeaderMeta() {
@@ -2588,19 +2653,60 @@ window.MATH_LAB_DEFAULT_DATA = ${JSON.stringify(appData, null, 2)};
   // INITIALIZE EVENT LISTENERS
   // ==========================================================================
   function initEventListeners() {
-    // Tab switching
-    document.querySelectorAll(".nav-tab").forEach(btn => {
+    // Sub-tab switching inside Modeling & Admin Drawer
+    document.querySelectorAll(".admin-subnav .nav-tab[data-tab]").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".admin-subnav .nav-tab").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
         const tabId = btn.getAttribute("data-tab");
-        document.getElementById(tabId).classList.add("active");
+        const panel = document.getElementById(tabId);
+        if (panel) panel.classList.add("active");
         if (tabId === "tab-overview") {
           renderOverviewCharts();
         }
       });
     });
+
+    // Quick-jump button to open & scroll to Modeling & Admin Drawer
+    const btnToggleAdminDrawer = document.getElementById("btn-toggle-admin-drawer");
+    const adminDrawer = document.getElementById("admin-modeling-drawer");
+    if (btnToggleAdminDrawer && adminDrawer) {
+      btnToggleAdminDrawer.addEventListener("click", () => {
+        adminDrawer.open = true;
+        adminDrawer.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => renderOverviewCharts(), 60);
+      });
+      adminDrawer.addEventListener("toggle", () => {
+        if (adminDrawer.open) {
+          setTimeout(() => renderOverviewCharts(), 60);
+        }
+      });
+    }
+
+    // Kiosk Mode Toggle (?kiosk=1 or Desk Lock button)
+    const btnKioskMode = document.getElementById("btn-toggle-kiosk-mode");
+    const applyKioskMode = (enabled) => {
+      document.body.classList.toggle("kiosk-mode", enabled);
+      if (btnKioskMode) {
+        btnKioskMode.textContent = enabled ? "🔓 Exit Kiosk" : "🔒 Kiosk Mode";
+        btnKioskMode.classList.toggle("btn-emerald", enabled);
+      }
+    };
+    if (new URLSearchParams(window.location.search).get("kiosk") === "1") {
+      applyKioskMode(true);
+    }
+    if (btnKioskMode) {
+      btnKioskMode.addEventListener("click", () => {
+        applyKioskMode(!document.body.classList.contains("kiosk-mode"));
+      });
+    }
+
+    // Today's Lab Day selector
+    const todayDaySel = document.getElementById("select-today-day");
+    if (todayDaySel) {
+      todayDaySel.addEventListener("change", () => renderTodayCoverage());
+    }
 
     // Dark / Light mode toggle
     document.getElementById("btn-theme-toggle").addEventListener("click", (e) => {
@@ -2697,16 +2803,16 @@ window.MATH_LAB_DEFAULT_DATA = ${JSON.stringify(appData, null, 2)};
     });
 
     // Day selectors across tabs
-    document.getElementById("select-overview-day").addEventListener("change", () => renderOverviewCharts());
-    document.getElementById("select-schedule-day").addEventListener("change", () => renderScheduleTab());
-    document.getElementById("btn-reoptimize-schedule").addEventListener("click", () => {
+    document.getElementById("select-overview-day")?.addEventListener("change", () => renderOverviewCharts());
+    document.getElementById("select-schedule-day")?.addEventListener("change", () => renderScheduleTab());
+    document.getElementById("btn-reoptimize-schedule")?.addEventListener("click", () => {
       renderAll(true);
       showToast("Re-computed optimal ILP schedule!");
     });
 
-    document.getElementById("proto-day-select").addEventListener("change", () => renderModelsTab());
-    document.getElementById("proto-window-select").addEventListener("change", () => renderModelsTab());
-    document.getElementById("editor-arrival-day").addEventListener("change", () => renderEditorTab());
+    document.getElementById("proto-day-select")?.addEventListener("change", () => renderModelsTab());
+    document.getElementById("proto-window-select")?.addEventListener("change", () => renderModelsTab());
+    document.getElementById("editor-arrival-day")?.addEventListener("change", () => renderEditorTab());
 
     // Add New Course Section button in Tab 3 (Class Schedule Release Drivers)
     const btnAddClassSection = document.getElementById("btn-add-class-section");
